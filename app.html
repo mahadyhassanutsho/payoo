@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payoo | Add Money</title>
+    <link rel="shortcut icon" href="./assets/payoo.png" type="image/x-icon" />
+
+    <!-- Poppins Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- DaisyUI and TailwindCSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Styles -->
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+    </style>
+
+    <!-- Scripts -->
+    <script defer src="./scripts/app.js"></script>
+  </head>
+  <body
+    class="bg-[#f4f5f7] flex flex-col items-center justify-start min-h-screen"
+  >
+    <div class="w-full max-w-md h-fit space-y-8">
+      <!-- Common Part -->
+      <div class="bg-white rounded-b-2xl sm:rounded-b-3xl p-3 sm:p-5 space-y-5">
+        <!-- Navigation -->
+        <div
+          class="flex items-center justify-between pb-5 border-b border-[#0808081a]"
+        >
+          <div class="flex items-center gap-2">
+            <img
+              src="./assets/Group.png"
+              alt="Logo"
+              class="w-14 sm:w-16 object-contain"
+            />
+            <div class="space-y-1">
+              <p class="font-bold text-base sm:text-lg">
+                $
+                <span id="balance">45000</span>
+              </p>
+              <p class="text-[#08080880] text-sm sm:text-base">
+                Available Balance
+              </p>
+            </div>
+          </div>
+          <button id="log-out" class="btn btn-sm sm:py-6 sm:px-4 sm:text-base">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log Out
+          </button>
+        </div>
+
+        <!-- Welcome Message -->
+        <div class="space-y-2">
+          <h1 class="font-bold text-lg">🔥 Welcome to Payoo</h1>
+          <p class="text-[#08080880] text-sm sm:text-base">
+            Enjoy easy and convenient financial services with us.
+            <br />
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="grid grid-cols-3 gap-5">
+          <button
+            class="btn flex flex-col items-center justify-center gap-4 w-full h-20 sm:h-28 p-2 rounded-lg"
+            id="add-money"
+          >
+            <img
+              class="w-5 h-5 sm:w-8 sm:h-8 object-contain"
+              src="./assets/wallet1.png"
+              alt="Add Money"
+            />
+            <span class="block text-xs sm:text-sm"> Add Money </span>
+          </button>
+
+          <button
+            class="btn flex flex-col items-center justify-center gap-4 w-full h-20 sm:h-28 p-2 rounded-lg"
+            id="cashout"
+          >
+            <img
+              class="w-5 h-5 sm:w-8 sm:h-8 object-contain"
+              src="./assets/send1.png"
+              alt="Cashout"
+            />
+            <span class="block text-xs sm:text-sm"> Cashout </span>
+          </button>
+
+          <button
+            class="btn flex flex-col items-center justify-center gap-4 w-full h-20 sm:h-28 p-2 rounded-lg"
+            id="transfer-money"
+          >
+            <img
+              class="w-5 h-5 sm:w-8 sm:h-8 object-contain"
+              src="./assets/money1.png"
+              alt="Transfer Money"
+            />
+            <span class="block text-xs sm:text-sm"> Transfer Money </span>
+          </button>
+
+          <button
+            class="btn flex flex-col items-center justify-center gap-4 w-full h-20 sm:h-28 p-2 rounded-lg"
+            id="get-bonus"
+          >
+            <img
+              class="w-5 h-5 sm:w-8 sm:h-8 object-contain"
+              src="./assets/bonus1.png"
+              alt="Get Bonus"
+            />
+            <span class="block text-xs sm:text-sm"> Get Bonus </span>
+          </button>
+
+          <button
+            class="btn flex flex-col items-center justify-center gap-4 w-full h-20 sm:h-28 p-2 rounded-lg"
+            id="pay-bill"
+          >
+            <img
+              class="w-5 h-5 sm:w-8 sm:h-8 object-contain"
+              src="./assets/purse1.png"
+              alt="Pay Bill"
+            />
+            <span class="block text-xs sm:text-sm"> Pay Bill </span>
+          </button>
+
+          <button
+            class="btn flex flex-col items-center justify-center gap-4 w-full h-20 sm:h-28 p-2 rounded-lg"
+            id="transactions"
+          >
+            <img
+              class="w-5 h-5 sm:w-8 sm:h-8 object-contain"
+              src="./assets/transaction1.png"
+              alt="Transaction"
+            />
+            <span class="block text-xs sm:text-sm"> Transaction </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Add Money Form -->
+      <div
+        class="my-1 px-5 sm:px-0 transition-all duration-300 ease-in-out"
+        id="add-money-section"
+      >
+        <h2 class="text-xl font-semibold mb-4">Add Money</h2>
+
+        <form
+          class="mx-auto bg-white p-4 sm:p-6 rounded-2xl shadow-md w-full space-y-4"
+          id="add-money-form"
+        >
+          <!-- Select Bank -->
+          <div class="form-control w-full" id="bank">
+            <label class="label">
+              <span class="label-text font-medium">Select A Bank</span>
+            </label>
+            <select
+              class="select rounded-3xl w-full bg-gray-100 text-[#080808]"
+            >
+              <option disabled selected value="">Select bank</option>
+              <option value="gotham-central-bank">Gotham Central Bank</option>
+              <option value="metropolitan-city-bank">
+                Metropolitan City Bank
+              </option>
+              <option value="wyane-bank">Wyane Bank</option>
+              <option value="bank-de-bravestone">Bank de Bravestone</option>
+            </select>
+            <!-- Error Label -->
+            <p
+              id="error"
+              class="mt-1 label text-red-500 text-sm font-semibold opacity-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              *
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Bank Account Number -->
+          <div class="form-control w-full" id="account-number">
+            <label class="label">
+              <span class="label-text font-medium">Bank Account Number</span>
+            </label>
+            <input
+              type="text"
+              placeholder="Enter 11 digit account number"
+              class="input rounded-3xl p-5 w-full bg-gray-100"
+            />
+            <!-- Error Label -->
+            <p
+              id="error"
+              class="mt-1 label text-red-500 text-sm font-semibold opacity-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              *
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Amount to Add -->
+          <div class="form-control w-full" id="amount">
+            <label class="label">
+              <span class="label-text font-medium">Amount to Add</span>
+            </label>
+            <input
+              type="number"
+              placeholder="Add Amount to withdraw"
+              class="input rounded-3xl p-5 w-full bg-gray-100"
+            />
+            <!-- Error Label -->
+            <p
+              id="error"
+              class="mt-1 label text-red-500 text-sm font-semibold opacity-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              *
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Pin Number -->
+          <div class="form-control w-full" id="pin">
+            <label class="label">
+              <span class="label-text font-medium">Pin Number</span>
+            </label>
+            <input
+              type="password"
+              placeholder="Enter 4 digit pin number"
+              class="input rounded-3xl p-5 w-full bg-gray-100"
+            />
+            <!-- Error Label -->
+            <p
+              id="error"
+              class="mt-1 label text-red-500 text-sm font-semibold opacity-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              *
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Add Money Button -->
+          <div class="form-control w-full mt-4">
+            <button
+              id="submit"
+              class="btn btn-primary bg-[#0874f2] rounded-3xl w-full bg-blue-600 border-none hover:bg-blue-700"
+            >
+              Add Money
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Cashout Form -->
+      <div
+        class="hidden my-2 px-5 sm:px-0 transition-all duration-300 ease-in-out"
+        id="cashout-section"
+      >
+        <h2 class="text-xl font-semibold mb-4">Cashout</h2>
+
+        <form
+          class="mx-auto bg-white p-4 sm:p-6 rounded-2xl shadow-md w-full space-y-4"
+          id="cashout-money-form"
+        >
+          <!-- Agent Number -->
+          <div class="form-control w-full" id="agent-number">
+            <label class="label">
+              <span class="label-text font-medium">Agent Number</span>
+            </label>
+            <input
+              type="text"
+              placeholder="Enter 11 digit agent number"
+              class="input rounded-3xl p-5 w-full bg-gray-100"
+            />
+            <!-- Error Label -->
+            <p
+              id="error"
+              class="mt-1 label text-red-500 text-sm font-semibold opacity-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              *
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Amount to Cashout -->
+          <div class="form-control w-full" id="amount">
+            <label class="label">
+              <span class="label-text font-medium">Amount to Cashout</span>
+            </label>
+            <input
+              type="number"
+              placeholder="Add Amount to cashout"
+              class="input rounded-3xl p-5 w-full bg-gray-100"
+            />
+            <!-- Error Label -->
+            <p
+              id="error"
+              class="mt-1 label text-red-500 text-sm font-semibold opacity-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              *
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Pin Number -->
+          <div class="form-control w-full" id="pin">
+            <label class="label">
+              <span class="label-text font-medium">Pin Number</span>
+            </label>
+            <input
+              type="password"
+              placeholder="Enter 4 digit pin number"
+              class="input rounded-3xl p-5 w-full bg-gray-100"
+            />
+            <!-- Error Label -->
+            <p
+              id="error"
+              class="mt-1 label text-red-500 text-sm font-semibold opacity-0 max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              *
+              <span></span>
+            </p>
+          </div>
+
+          <!-- Add Money Button -->
+          <div class="form-control w-full mt-4">
+            <button
+              id="submit"
+              class="btn btn-primary bg-[#0874f2] rounded-3xl w-full bg-blue-600 border-none hover:bg-blue-700"
+            >
+              Withdraw Money
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
